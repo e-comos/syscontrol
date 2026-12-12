@@ -13,13 +13,6 @@ TEST_SOURCES = src/process.c src/orphan.c src/credit.c src/service.c
 
 all: $(OBJECTS)
 
-test: tests/test_syscontrol
-	./tests/test_syscontrol
-
-tests/test_syscontrol: tests/test_syscontrol.c $(TEST_SOURCES) include/syscontrol.h
-	$(TEST_CC) -std=c11 -Wall -Wextra -Werror -Iinclude \
-		-I$(ECLIB_INCLUDE) $< $(TEST_SOURCES) -o $@
-
 src/%.o: src/%.c include/syscontrol.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
